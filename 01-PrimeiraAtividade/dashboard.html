@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TicketMaint | Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Rajdhani:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <span class="brand-chip">TicketMaint</span>
+        <h2>Maint Ops</h2>
+        <nav>
+          <a href="dashboard.html" data-nav="dashboard">Dashboard</a>
+          <a href="chamados.html" data-nav="chamados">Solicitacao de suporte</a>
+          <a href="tecnico.html" data-nav="tecnico">Painel do tecnico</a>
+          <a href="cronograma.html" data-nav="cronograma">Cronograma</a>
+        </nav>
+        <div class="user-box">
+          <strong id="currentUserName">Usuario</strong>
+          <span id="currentUserRole">Perfil</span>
+          <button id="logoutBtn" type="button">Encerrar sessao</button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <button id="sidebarToggle" class="sidebar-toggle" type="button">
+              Menu
+            </button>
+            <h1>Visao operacional da manutencao</h1>
+            <span
+              >Monitoramento em tempo quase real dos chamados de fabrica.</span
+            >
+          </div>
+          <span id="currentDateBadge" class="badge-date"></span>
+        </header>
+
+        <section class="kpi-grid">
+          <article class="kpi-card">
+            <span>Total de chamados</span>
+            <strong id="kpiTotal">0</strong>
+          </article>
+          <article class="kpi-card">
+            <span>Chamados abertos</span>
+            <strong id="kpiOpen">0</strong>
+          </article>
+          <article class="kpi-card">
+            <span>Prioridade critica</span>
+            <strong id="kpiCritical">0</strong>
+          </article>
+          <article class="kpi-card">
+            <span>Downtime acumulado</span>
+            <strong id="kpiDowntime">0 min</strong>
+          </article>
+        </section>
+
+        <section class="grid-2">
+          <article class="widget">
+            <h2>Status dos chamados</h2>
+            <canvas id="statusChart"></canvas>
+          </article>
+          <article class="widget">
+            <h2>Maquinas com mais falhas</h2>
+            <canvas id="machineChart"></canvas>
+          </article>
+        </section>
+
+        <section class="widget" style="margin-top: 12px">
+          <div class="toolbar">
+            <input
+              id="dashboardSearch"
+              type="search"
+              placeholder="Pesquisar por maquina, setor ou solicitante"
+            />
+            <select id="dashboardStatusFilter">
+              <option value="Todos">Todos os status</option>
+              <option value="Aberto">Aberto</option>
+              <option value="Em andamento">Em andamento</option>
+              <option value="Concluido">Concluido</option>
+            </select>
+            <a class="secondary-btn" href="chamados.html">Abrir novo chamado</a>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Maquina</th>
+                  <th>Setor</th>
+                  <th>Prioridade</th>
+                  <th>Status</th>
+                  <th>Atualizacao</th>
+                </tr>
+              </thead>
+              <tbody id="recentTicketsBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>

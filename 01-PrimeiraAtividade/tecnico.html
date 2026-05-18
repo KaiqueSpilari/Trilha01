@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TicketMaint | Painel Tecnico</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Rajdhani:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <span class="brand-chip">TicketMaint</span>
+        <h2>Maint Ops</h2>
+        <nav>
+          <a href="dashboard.html" data-nav="dashboard">Dashboard</a>
+          <a href="chamados.html" data-nav="chamados">Solicitacao de suporte</a>
+          <a href="tecnico.html" data-nav="tecnico">Painel do tecnico</a>
+          <a href="cronograma.html" data-nav="cronograma">Cronograma</a>
+        </nav>
+        <div class="user-box">
+          <strong id="currentUserName">Usuario</strong>
+          <span id="currentUserRole">Perfil</span>
+          <button id="logoutBtn" type="button">Encerrar sessao</button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <button id="sidebarToggle" class="sidebar-toggle" type="button">
+              Menu
+            </button>
+            <h1>Painel do tecnico</h1>
+            <span
+              >Distribuicao de atendimento e atualizacao de status em
+              campo.</span
+            >
+          </div>
+          <span id="currentDateBadge" class="badge-date"></span>
+        </header>
+
+        <section class="card">
+          <div class="toolbar">
+            <input
+              id="techSearch"
+              type="search"
+              placeholder="Pesquisar por maquina, setor ou descricao"
+            />
+            <select id="techFilterStatus">
+              <option value="Todos">Todos os status</option>
+              <option value="Aberto">Aberto</option>
+              <option value="Em andamento">Em andamento</option>
+              <option value="Concluido">Concluido</option>
+            </select>
+            <select id="techFilterAssigned"></select>
+          </div>
+          <div id="techTickets" class="tech-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/tecnico.js"></script>
+  </body>
+</html>
